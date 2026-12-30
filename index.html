@@ -1,0 +1,382 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101323">
+<title>When the Storms Come | For Sarauniya</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap');
+
+:root {
+ --ink:#101323;
+ --cream:#fff5e9;
+ --gold:#f5d59a;
+ --muted:#c6bfd0;
+ --pink:#f5b8ca;
+ --blue:#a9d8ef;
+ --lav:#c9b7f4;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;color:var(--cream);
+ font-family:'DM Sans',sans-serif;
+ background:#101323;overflow-x:hidden;
+}
+button{font:inherit}
+#sky{
+ position:fixed;inset:0;z-index:-2;overflow:hidden;
+ background:radial-gradient(ellipse at 50% 110%,#42334e 0%,#1e2037 48%,#101323 100%);
+ transition:background 2s ease;
+}
+#sky.sunrise{
+ background:radial-gradient(ellipse at 50% 105%,#f4b9a5 0%,#9c789d 35%,#343653 72%,#101323 100%);
+}
+.stars{position:absolute;inset:0}
+.star{
+ position:absolute;width:2px;height:2px;border-radius:50%;
+ background:#fff4dc;opacity:.6;animation:twinkle 3s infinite alternate;
+}
+@keyframes twinkle{to{opacity:.12;transform:scale(.5)}}
+.rain{
+ position:absolute;top:-20%;width:1px;height:65px;
+ background:linear-gradient(transparent,#c3d8f0);
+ opacity:.22;animation:rainfall linear infinite;
+}
+@keyframes rainfall{to{transform:translateY(120vh)}}
+.cloud{
+ position:absolute;width:280px;height:90px;border-radius:100px;
+ background:#20273b;filter:blur(22px);opacity:.45;
+ animation:cloudmove 22s ease-in-out infinite alternate;
+}
+.cloud.one{top:18%;left:-100px}
+.cloud.two{top:39%;right:-130px;animation-duration:29s}
+@keyframes cloudmove{to{transform:translateX(130px)}}
+.page{
+ min-height:100vh;display:none;align-items:center;justify-content:center;
+ padding:35px 19px 55px;animation:appear .8s ease;
+}
+.page.active{display:flex}
+@keyframes appear{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:none}}
+.wrap{width:min(100%,650px);text-align:center}
+.eyebrow{
+ font-size:10px;letter-spacing:4px;text-transform:uppercase;
+ color:var(--gold);margin-bottom:23px;
+}
+h1,h2,.serif{
+ font-family:'Playfair Display',serif;font-weight:500;
+}
+h1{font-size:clamp(42px,10vw,76px);line-height:1.08;margin:0 0 22px}
+h2{font-size:clamp(31px,7vw,48px);line-height:1.17;margin:0 0 20px}
+.italic{font-style:italic;color:var(--pink)}
+p{
+ font-size:15px;line-height:1.95;color:#e1dbe5;
+ margin:0 auto 17px;max-width:540px;
+}
+.small{font-size:12px;color:#bdb6c7;letter-spacing:1px}
+.btn{
+ display:inline-flex;align-items:center;justify-content:center;gap:10px;
+ border:1px solid #f5d59a75;color:#fff7e9;
+ background:linear-gradient(135deg,#d8a9b7,#a38fc6);
+ padding:15px 25px;border-radius:50px;cursor:pointer;
+ margin:20px 5px 0;box-shadow:0 9px 35px #0004;
+ transition:.25s;
+}
+.btn:hover{transform:translateY(-3px);filter:brightness(1.12)}
+.btn.secondary{background:#ffffff0c;border-color:#ffffff30}
+.ornament{font-size:34px;margin:12px 0 25px}
+.glass{
+ padding:30px 23px;border:1px solid #ffffff20;
+ background:linear-gradient(145deg,#ffffff12,#ffffff05);
+ backdrop-filter:blur(15px);border-radius:25px;
+ box-shadow:0 25px 70px #0003;
+}
+.letter{
+ font-family:'Playfair Display',serif;font-size:clamp(18px,4.4vw,23px);
+ line-height:1.85;color:#fff1e9;
+}
+.letter em{color:var(--pink)}
+.divider{
+ width:70px;height:1px;margin:27px auto;
+ background:linear-gradient(90deg,transparent,var(--gold),transparent);
+}
+.progress{
+ position:fixed;top:0;left:0;right:0;height:3px;
+ background:#ffffff12;z-index:5;
+}
+.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#edb8c8,#f5d59a,#b6d9ec);transition:width .5s}
+.topmark{
+ position:fixed;top:17px;left:18px;z-index:5;
+ color:#fff9;font-size:11px;letter-spacing:2px;
+}
+.chapter{
+ font-size:11px;letter-spacing:3px;text-transform:uppercase;
+ color:var(--gold);margin-bottom:20px;
+}
+.icon{
+ font-size:65px;margin:5px 0 25px;
+ filter:drop-shadow(0 8px 20px #f4d49a40);
+}
+.choice{
+ display:block;width:100%;text-align:left;margin:10px 0;
+ border:1px solid #ffffff22;border-radius:15px;
+ padding:17px;background:#ffffff09;color:#f8edf2;
+ cursor:pointer;transition:.2s;
+}
+.choice:hover,.choice.selected{background:#d6a8c326;border-color:#f5d59a}
+.choice b{display:block;font-family:'Playfair Display',serif;font-size:18px;font-weight:500;margin-bottom:5px}
+.choice span{font-size:12px;color:#c8c1d0;line-height:1.5}
+.answer{
+ min-height:65px;margin:18px 0 0;color:var(--gold);
+ font-family:'Playfair Display',serif;font-size:19px;line-height:1.6;
+}
+.lighthouse{
+ width:90px;height:150px;margin:0 auto 28px;position:relative;
+}
+.lighthouse .tower{
+ position:absolute;bottom:0;left:28px;width:34px;height:115px;
+ background:linear-gradient(90deg,#d6c5c0,#fff0df 48%,#a88f9b);
+ clip-path:polygon(20% 0,80% 0,100% 100%,0 100%);
+}
+.lighthouse .roof{
+ position:absolute;top:15px;left:20px;width:50px;height:25px;
+ background:#d8a4ad;clip-path:polygon(50% 0,100% 100%,0 100%);
+}
+.lighthouse .light{
+ position:absolute;top:29px;left:37px;width:17px;height:15px;
+ background:#fff2a9;border-radius:4px;
+ box-shadow:0 0 20px 12px #f9df9b66;
+}
+.lighthouse:after{
+ content:"";position:absolute;top:30px;left:45px;
+ width:190px;height:120px;
+ background:linear-gradient(90deg,#f8e1a0aa,transparent);
+ clip-path:polygon(0 0,100% 0,100% 100%,0 25%);
+ opacity:.4;
+}
+.bridge{
+ display:flex;align-items:center;justify-content:center;gap:7px;
+ margin:30px auto;font-size:28px;
+}
+.bridge span{animation:step .9s infinite alternate}
+.bridge span:nth-child(2){animation-delay:.2s}
+.bridge span:nth-child(3){animation-delay:.4s}
+@keyframes step{to{transform:translateY(-9px)}}
+.sun{
+ width:130px;height:130px;border-radius:50%;margin:15px auto 28px;
+ background:radial-gradient(circle at 35% 30%,#fff6d6,#f8c6a2 55%,#d998a7);
+ box-shadow:0 0 60px 25px #f3c49b55,0 0 120px 50px #e3a8b344;
+ animation:rise 4s ease-in-out infinite alternate;
+}
+@keyframes rise{to{transform:translateY(-12px);box-shadow:0 0 85px 35px #f3c49b66}}
+.final-line{
+ font-family:'Playfair Display',serif;font-size:clamp(25px,6vw,39px);
+ line-height:1.5;color:#fff0df;
+}
+.signature{color:var(--gold);font-family:'Playfair Display',serif;font-size:22px;margin-top:25px}
+.heart{color:#f6b8ca}
+footer{padding:25px;color:#ffffff55;font-size:10px;letter-spacing:2px}
+@media(max-width:420px){
+ .glass{padding:25px 18px}
+ p{font-size:14px}
+ .btn{padding:13px 20px}
+}
+</style>
+</head>
+<body>
+<div id="sky">
+ <div class="stars" id="stars"></div>
+ <div class="cloud one"></div><div class="cloud two"></div>
+ <div id="rain"></div>
+</div>
+<div class="progress"><span id="bar"></span></div>
+<div class="topmark">A LITTLE WORLD FOR YOU ♡</div>
+
+<!-- OPENING -->
+<section class="page active" id="p0">
+ <div class="wrap">
+  <div class="eyebrow">For one very special soul</div>
+  <div class="ornament">🌧️ ✨ 🌙</div>
+  <h1>When the<br><span class="italic">storms come.</span></h1>
+  <p>Some stories are not written under perfect skies. Some are written by two hearts learning how to find the light, even when the world gets cloudy.</p>
+  <div class="divider"></div>
+  <p class="small">SARAUNIYA 💜👑</p>
+  <button class="btn" onclick="go(1)">Enter our little world <span>→</span></button>
+ </div>
+</section>
+
+<!-- CHAPTER ONE -->
+<section class="page" id="p1">
+ <div class="wrap">
+  <div class="chapter">01 · The storm</div>
+  <div class="icon">⛈️</div>
+  <h2>Not every day<br>will be <span class="italic">sunshine.</span></h2>
+  <div class="glass">
+   <p class="letter">There may be days when the road feels too long, when circumstances are difficult, when other voices become louder than our own hopes.</p>
+   <p class="letter">There may be moments when we don't have all the answers. And that's okay, my love.</p>
+   <p class="letter"><em>We are human. We are learning. We are allowed to take things one day at a time.</em></p>
+  </div>
+  <button class="btn" onclick="go(2)">Continue our story →</button>
+ </div>
+</section>
+
+<!-- CHAPTER TWO -->
+<section class="page" id="p2">
+ <div class="wrap">
+  <div class="chapter">02 · What matters</div>
+  <div class="icon">🕊️</div>
+  <h2>Love should feel<br>like <span class="italic">a safe place.</span></h2>
+  <div class="glass">
+   <p class="letter">I never want you to feel that loving me means carrying the weight of the whole world.</p>
+   <p class="letter">I don't want you to lose your peace, your dreams, your education, or the beautiful parts of yourself. I want to see you grow, smile, succeed and become everything Allah has written goodness for you to become.</p>
+   <p class="letter">We can be gentle with each other. We can listen. We can disagree without becoming enemies. We can give each other room to breathe.</p>
+   <p class="letter"><em>Because I don't just want to be someone you love. I want to be someone whose presence brings you peace.</em></p>
+  </div>
+  <button class="btn" onclick="go(3)">Show me the light →</button>
+ </div>
+</section>
+
+<!-- CHAPTER THREE -->
+<section class="page" id="p3">
+ <div class="wrap">
+  <div class="chapter">03 · The lighthouse</div>
+  <div class="lighthouse">
+   <div class="roof"></div><div class="light"></div><div class="tower"></div>
+  </div>
+  <h2>Even in the dark,<br>there is <span class="italic">direction.</span></h2>
+  <div class="glass">
+   <p class="letter">My Queen, I want us to remember that we don't have to solve tomorrow's problems today.</p>
+   <p class="letter">We can make wise decisions. We can be patient with the things beyond our control. We can work towards our future without allowing fear to steal every beautiful moment we have right now.</p>
+   <p class="letter">And above everything, we have Allah. We can ask Him for guidance when we are confused, strength when we are tired, and a beautiful way forward when the road seems unclear.</p>
+   <div class="divider"></div>
+   <p class="letter"><em>Tawakkul doesn't mean the road will always be easy. It means we don't have to walk it without faith.</em></p>
+  </div>
+  <button class="btn" onclick="go(4)">Let's keep walking →</button>
+ </div>
+</section>
+
+<!-- CHAPTER FOUR -->
+<section class="page" id="p4">
+ <div class="wrap">
+  <div class="chapter">04 · The bridge</div>
+  <div class="icon">🌉</div>
+  <h2>One step.<br>Then <span class="italic">another.</span></h2>
+  <p>Some bridges are crossed with patience, not speed.</p>
+  <div class="glass">
+   <p class="letter">I think about the little life we hope to build. The ordinary mornings. The laughter in our home. Praying together. Supporting each other's dreams. Finding reasons to smile after difficult days.</p>
+   <p class="letter">I imagine us learning how to handle responsibilities, celebrating small victories, making mistakes and growing wiser together.</p>
+   <p class="letter">I don't need every chapter to be perfect. I want us to approach each chapter with honesty, respect, kindness and sincere intentions.</p>
+   <p class="letter"><em>We don't have to race against anybody. We just have to make decisions we can be proud of.</em></p>
+  </div>
+  <div class="bridge"><span>🤍</span><span>→</span><span>🤍</span><span>→</span><span>🤍</span></div>
+  <button class="btn" onclick="go(5)">There's something I want you to know →</button>
+ </div>
+</section>
+
+<!-- CHAPTER FIVE -->
+<section class="page" id="p5">
+ <div class="wrap">
+  <div class="chapter">05 · A little truth from my heart</div>
+  <div class="icon">💌</div>
+  <h2>To the woman<br>who means <span class="italic">so much.</span></h2>
+  <div class="glass">
+   <p class="letter">Sarauniya, you are genuinely one of the best things that has ever happened to me.</p>
+   <p class="letter">I am forever grateful for you: for your beauty, your smile, your heart, your little ways, and all the things that make you the one and only you.</p>
+   <p class="letter">Sometimes I wish I could show you how beautiful I imagine our future to be. Not because I think life will never challenge us, but because I believe there is something so precious about two people who keep growing, learning and making room for goodness in each other's lives.</p>
+   <p class="letter">I want to celebrate your achievements. I want to see your dreams come alive. I want to laugh with you over silly things, make memories with you, and thank Allah for the little blessings that make a life beautiful.</p>
+   <p class="letter"><em>And when things get difficult, I want us to remember that we are on the same side.</em></p>
+  </div>
+  <button class="btn" onclick="go(6)">One last chapter, my Queen →</button>
+ </div>
+</section>
+
+<!-- SUNRISE -->
+<section class="page" id="p6">
+ <div class="wrap">
+  <div class="chapter">06 · After the rain</div>
+  <div class="sun"></div>
+  <h2>And eventually,<br><span class="italic">the sky clears.</span></h2>
+  <div class="glass">
+   <p class="letter">My love, I cannot promise that I know exactly how every part of our journey will unfold.</p>
+   <p class="letter">But I can promise to keep working on myself, to treat you with care, to communicate honestly, to respect your peace and to approach our future with sincerity.</p>
+   <p class="letter">I pray that Allah makes what is good for us easy, softens the hearts around us, removes unnecessary hardship, and guides us towards a beautiful, peaceful and halal future.</p>
+   <div class="divider"></div>
+   <p class="final-line">Through the storms,<br>may we never lose<br>our <span class="italic">light.</span></p>
+   <div class="signature">With love, Muhammad ❤️</div>
+  </div>
+  <button class="btn" onclick="go(7)">A prayer for us 🤲</button>
+ </div>
+</section>
+
+<!-- PRAYER -->
+<section class="page" id="p7">
+ <div class="wrap">
+  <div class="chapter">A dua for our journey</div>
+  <div class="icon">🤲</div>
+  <h2>May Allah write<br><span class="italic">the beautiful ending.</span></h2>
+  <div class="glass">
+   <p class="letter">Ya Allah, guide our hearts towards what is right. Give us patience without resentment, love without pressure, understanding without pride, and strength without hardness.</p>
+   <p class="letter">Protect Sarauniya, bless her health, her education, her family and her future. Grant her peace in the moments she feels overwhelmed and happiness that reaches deep into her heart.</p>
+   <p class="letter">If this union is good for our deen, our lives and our akhirah, make the path to it beautiful, honourable and easy. Bring understanding between our families, remove unnecessary obstacles, and bless us with a home filled with mercy, tranquillity and love.</p>
+   <p class="letter"><em>And if the road is long, grant us the wisdom to walk it with patience and faith.</em></p>
+   <div class="divider"></div>
+   <div class="final-line">Ameen ya Rabb. 🤍</div>
+  </div>
+  <button class="btn" onclick="go(8)">A little message to keep →</button>
+ </div>
+</section>
+
+<!-- FINAL -->
+<section class="page" id="p8">
+ <div class="wrap">
+  <div class="ornament">🌅 💗 🌅</div>
+  <div class="eyebrow">For you, my Sarauniya</div>
+  <h1>Still here.<br><span class="italic">Still hopeful.</span></h1>
+  <div class="divider"></div>
+  <p class="final-line">The storm is a chapter.<br>It is not the whole story.</p>
+  <p style="margin-top:25px">May our next chapters be filled with more understanding, more laughter, more growth, more answered duas and more reasons to say Alhamdulillah.</p>
+  <div class="signature">Your Muhammad ❤️</div>
+  <p class="small" style="margin-top:35px">Allah knows what our hearts hope for.</p>
+  <button class="btn secondary" onclick="go(0)">Experience it again ↻</button>
+  <footer>MADE WITH LOVE · FOR ONE QUEEN 👑</footer>
+ </div>
+</section>
+
+<script>
+const total=9;
+let current=0;
+const pages=[...document.querySelectorAll('.page')];
+const bar=document.getElementById('bar');
+
+function go(n){
+ pages[current].classList.remove('active');
+ current=n;
+ pages[current].classList.add('active');
+ bar.style.width=(n/(total-1)*100)+'%';
+ document.getElementById('sky').classList.toggle('sunrise',n>=6);
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+
+const stars=document.getElementById('stars');
+for(let i=0;i<95;i++){
+ const s=document.createElement('i');
+ s.className='star';
+ s.style.left=Math.random()*100+'%';
+ s.style.top=Math.random()*100+'%';
+ s.style.animationDelay=Math.random()*4+'s';
+ s.style.animationDuration=(1.5+Math.random()*3)+'s';
+ stars.appendChild(s);
+}
+const rain=document.getElementById('rain');
+for(let i=0;i<65;i++){
+ const r=document.createElement('i');
+ r.className='rain';
+ r.style.left=Math.random()*100+'%';
+ r.style.animationDuration=(1.2+Math.random()*1.8)+'s';
+ r.style.animationDelay=(-Math.random()*3)+'s';
+ rain.appendChild(r);
+}
+</script>
+</body>
+</html>
